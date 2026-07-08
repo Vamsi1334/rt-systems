@@ -102,21 +102,17 @@ $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
 $mail_sent = mail($to, $subject, $message, $headers);
 
-if ($mail_sent) {
+if($mail_sent){
 
-    echo "<h2 style='text-align:center;color:green;margin-top:50px;'>
-            Thank you! Your message has been submitted successfully.
-          </h2>";
+    header("Location: /thank-you.html");
+    exit;
 
-} else {
+}else{
 
-    echo "<h2 style='text-align:center;color:red;margin-top:50px;'>
-            Sorry! Something went wrong. Please try again.
-          </h2>";
+    header("Location: /thank-you.html?status=error");
+    exit;
 
 }
-
-exit;
 
 }
 ?>
