@@ -38,7 +38,7 @@
   <!-- ================= Navbar ================= -->
   <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i>RT <span>Systems</span></a>
+      <a class="navbar-brand" href="index.html"><img src="images/main-logo.png" alt="RT Systems Logo" class="main-logo"></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -127,46 +127,97 @@
         <!-- Right: Contact form -->
         <div class="col-lg-7" data-aos="fade-left">
           <div class="contact-form-card">
-            <span class="section-tag">Send a Message</span>
-            <h3 class="mb-2">Tell Us About Your Project</h3>
-            <p class="text-muted mb-4">Fill in the form and our team will get back to you shortly.</p>
+    <span class="section-tag">Send a Message</span>
+    <h3 class="mb-2">Tell Us About Your Project</h3>
+    <p class="text-muted mb-4">Fill in the form and our team will get back to you shortly.</p>
 
-            <form id="contactForm" novalidate>
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label for="fullName" class="form-label-custom">Full Name *</label>
-                  <input type="text" id="fullName" name="fullName" class="form-control-custom" placeholder="Your full name" autocomplete="name" required>
-                  <div class="error-msg" role="alert"></div>
+    <form action="./sendmail.php" method="POST" id="contactForm">
+
+        <!-- FORM IDENTIFIER -->
+        <input type="hidden" name="form_name" value="Contact Us Form">
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label for="fullName" class="form-label-custom">Full Name *</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control-custom"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required>
+                <div class="error-msg"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="email" class="form-label-custom">Email *</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control-custom"
+                    placeholder="you@company.com"
+                    autocomplete="email"
+                    required>
+                <div class="error-msg"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="phone" class="form-label-custom">Phone *</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-control-custom"
+                    placeholder="+91 00000 00000"
+                    autocomplete="tel"
+                    required>
+                <div class="error-msg"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="subject" class="form-label-custom">Subject *</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    class="form-control-custom"
+                    placeholder="What is this about?"
+                    required>
+                <div class="error-msg"></div>
+            </div>
+
+            <div class="col-12">
+                <label for="message" class="form-label-custom">Message *</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    class="form-control-custom"
+                    placeholder="Tell us about your project, timeline, and goals..."
+                    required></textarea>
+                <div class="error-msg"></div>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn-main w-100">
+                    Send Message
+                    <i class="fa-solid fa-paper-plane ms-2"></i>
+                </button>
+
+                <div class="form-success" id="formSuccess">
+                    <i class="fa-solid fa-circle-check me-2"></i>
+                    Thank you! Your message has been received. Our team will respond within business hours.
                 </div>
-                <div class="col-md-6">
-                  <label for="email" class="form-label-custom">Email *</label>
-                  <input type="email" id="email" name="email" class="form-control-custom" placeholder="you@company.com" autocomplete="email" required>
-                  <div class="error-msg" role="alert"></div>
-                </div>
-                <div class="col-md-6">
-                  <label for="phone" class="form-label-custom">Phone *</label>
-                  <input type="tel" id="phone" name="phone" class="form-control-custom" placeholder="+91 00000 00000" autocomplete="tel" required>
-                  <div class="error-msg" role="alert"></div>
-                </div>
-                <div class="col-md-6">
-                  <label for="subject" class="form-label-custom">Subject *</label>
-                  <input type="text" id="subject" name="subject" class="form-control-custom" placeholder="What is this about?" required>
-                  <div class="error-msg" role="alert"></div>
-                </div>
-                <div class="col-12">
-                  <label for="message" class="form-label-custom">Message *</label>
-                  <textarea id="message" name="message" rows="5" class="form-control-custom" placeholder="Tell us about your project, timeline, and goals..." required></textarea>
-                  <div class="error-msg" role="alert"></div>
-                </div>
-                <div class="col-12">
-                  <button type="submit" class="btn-main w-100">Send Message <i class="fa-solid fa-paper-plane ms-2" aria-hidden="true"></i></button>
-                  <div class="form-success" id="formSuccess" role="status">
-                    <i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>Thank you! Your message has been received. Our team will respond within business hours.
-                  </div>
-                </div>
-              </div>
-            </form>
-          </div>
+            </div>
+
+        </div>
+
+    </form>
+</div>
+        
         </div>
 
       </div>
@@ -189,7 +240,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-4 mb-4 mb-lg-0">
-          <a href="index.html" class="footer-brand"><i class="fa-solid fa-cubes" aria-hidden="true"></i> RT <span>Systems</span></a>
+          <a href="index.html" class="footer-brand"><img src="images/main-logo.png" alt="RT Systems Logo" class="main-logo"></a>
           <p>A technology solutions provider enabling organizations to undergo digital transformation. Headquartered in Hyderabad, India, with overseas presence in Singapore and Bahrain.</p>
           <div class="social-icons">
             <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>

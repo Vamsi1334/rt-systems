@@ -1054,3 +1054,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
   html { scroll-behavior: auto; }
 }
+
+.main-logo{
+  width: 60px;
+}
